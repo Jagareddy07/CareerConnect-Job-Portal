@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Candidate Dashboard - CareerConnect</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .menu a {
+            display: block;
+            padding: 15px;
+            margin: 12px 0;
+            background: #eff6ff;
+            color: #1d4ed8;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .menu a:hover {
+            background: #dbeafe;
+        }
+
+        .logout-btn {
+            padding: 12px 25px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>CareerConnect</h2>
+    </nav>
+
+    <div class="container">
+
+        <h1>Welcome to Your Dashboard!</h1>
+
+        <h3>Hello, {{ request.user.username }}!</h3>
+
+        <p>You have successfully logged in.</p>
+
+        <hr>
+
+        <h2>Candidate Menu</h2>
+
+        <div class="menu">
+
+            <a href="{% url 'my_profile' %}">
+                My Profile
+            </a>
+
+            <a href="{% url 'browse_jobs' %}">
+                Browse Jobs
+            </a>
+
+            <a href="{% url 'my_applications' %}">
+                My Applications
+            </a>
+
+        </div>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</body>
+</html>

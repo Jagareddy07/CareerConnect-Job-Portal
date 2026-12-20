@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect - Job Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        nav {
+            background: #172554;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: #dbeafe;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #172554;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 12px 8px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-recruiter {
+            background: #0f766e;
+        }
+
+        .btn-recruiter:hover {
+            background: #115e59;
+        }
+
+        .features {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .roles {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 20px 8% 50px;
+        }
+
+        .role-card {
+            background: white;
+            padding: 30px;
+            width: 420px;
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .role-card h2 {
+            color: #172554;
+        }
+
+        .role-card p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .jobs-section {
+            text-align: center;
+            padding: 50px 20px;
+            background: #eaf0f8;
+        }
+
+        .job-card {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .job-card h3 {
+            color: #172554;
+        }
+
+        .job-card p {
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>CareerConnect</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="{% url 'login' %}">Candidate Login</a>
+            <a href="{% url 'recruiter_login' %}">Recruiter Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to CareerConnect</h1>
+
+        <p>
+            Connecting talented job seekers with great companies.
+            Find opportunities or discover the right candidates.
+        </p>
+    </section>
+
+    <!-- Role Selection -->
+    <section class="features">
+        <h2>Get Started with CareerConnect</h2>
+        <p>Choose how you want to use our platform.</p>
+    </section>
+
+    <section class="roles">
+
+        <!-- Candidate Card -->
+        <div class="role-card">
+            <h2>For Job Seekers</h2>
+
+            <p>
+                Explore job opportunities, create your profile,
+                apply for jobs and track your applications.
+            </p>
+
+            <a href="{% url 'login' %}" class="btn">
+                Candidate Login
+            </a>
+
+            <a href="{% url 'register' %}" class="btn">
+                Candidate Register
+            </a>
+        </div>
+
+        <!-- Recruiter Card -->
+        <div class="role-card">
+            <h2>For Recruiters</h2>
+
+            <p>
+                Find talented candidates, post job openings,
+                manage applications and update application statuses.
+            </p>
+
+            <a href="{% url 'recruiter_login' %}" class="btn btn-recruiter">
+                Recruiter Login
+            </a>
+
+            <a href="{% url 'recruiter_register' %}" class="btn btn-recruiter">
+                Recruiter Register
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Latest Jobs Section -->
+    <section class="jobs-section">
+
+        <h2>Latest Job Openings</h2>
+
+        {% for job in jobs %}
+
+            <div class="job-card">
+
+                <h3>{{ job.title }}</h3>
+
+                <p>
+                    <strong>Company:</strong>
+                    {{ job.company_name }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ job.location }}
+                </p>
+
+                <p>
+                    <strong>Job Type:</strong>
+                    {{ job.get_job_type_display }}
+                </p>
+
+                <p>
+                    <strong>Salary:</strong>
+                    {{ job.salary|default:"Not specified" }}
+                </p>
+
+                <a href="{% url 'job_detail' job.id %}" class="btn">
+                    View Details
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>No jobs available right now.</p>
+
+        {% endfor %}
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 CareerConnect. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
