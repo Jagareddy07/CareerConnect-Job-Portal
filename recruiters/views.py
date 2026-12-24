@@ -6,6 +6,8 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core.validators import URLValidator
+from django.core.exceptions import ValidationError
 
 from .models import Recruiter
 from jobs.models import Job, JobApplication
@@ -299,3 +301,62 @@ def update_application_status(request, application_id):
             messages.error(request, 'Invalid application status.')
 
     return redirect('recruiter_applications')
+
+
+# Company Profile Management
+@recruiter_required
+def company_profile(request):
+
+    recruiter = Recruiter.objects.get(user=request.user)
+
+    if request.method == 'POST':
+
+        company_name = request.POST.get('company_name', '').strip()
+        company_website = request.POST.get('company_website', '').strip()
+        company_location = request.POST.get('company_location', '').strip()
+        phone = request.POST.get('phone', '').strip()
+
+        if not all([company_name, company_location, phone]):
+
+            messages.error(
+                request,
+                'Please fill in all required fields.'
+            )
+
+        else:
+
+            if company_website:
+                try:
+                    URLValidator()(company_website)
+
+                except ValidationError:
+                    messages.error(
+                        request,
+                        'Please enter a valid company website URL.'
+                    )
+
+                    return render(
+                        request,
+                        'recruiters/company_profile.html',
+                        {'recruiter': recruiter}
+                    )
+
+            recruiter.company_name = company_name
+            recruiter.company_website = company_website
+            recruiter.company_location = company_location
+            recruiter.phone = phone
+
+            recruiter.save()
+
+            messages.success(
+                request,
+                'Company profile updated successfully!'
+            )
+
+            return redirect('company_profile')
+
+    return render(
+        request,
+        'recruiters/company_profile.html',
+        {'recruiter': recruiter}
+    )

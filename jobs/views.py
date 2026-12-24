@@ -2,8 +2,11 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.http import FileResponse, HttpResponseForbidden
+from django.utils.text import get_valid_filename
 
 from .models import Job, JobApplication
+from recruiters.models import Recruiter
 
 
 # Homepage
@@ -115,3 +118,46 @@ def apply_job(request, job_id):
     return render(request, 'jobs/application_form.html', {
         'job': job
     })
+
+
+# Protected Resume Download
+@login_required(login_url='/candidates/login/')
+def download_application_resume(request, application_id):
+
+    application = get_object_or_404(
+        JobApplication,
+        id=application_id
+    )
+
+    # Check whether the logged-in user is the candidate.
+    is_candidate_owner = (
+        application.candidate_id == request.user.id
+    )
+
+    # Check whether the logged-in user owns the recruiter's job.
+    is_authorized_recruiter = Recruiter.objects.filter(
+        user=request.user,
+        jobs=application.job
+    ).exists()
+
+    if not is_candidate_owner and not is_authorized_recruiter:
+        return HttpResponseForbidden(
+            'You are not authorized to access this resume.'
+        )
+
+    if not application.resume:
+        return get_object_or_404(
+            JobApplication.objects.none(),
+            id=application_id
+        )
+
+    filename = get_valid_filename(
+        application.resume.name.split('/')[-1]
+    )
+
+    return FileResponse(
+        application.resume.open('rb'),
+        as_attachment=True,
+        filename=filename,
+        content_type='application/pdf'
+    )

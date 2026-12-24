@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Applications - CareerConnect</title>
 
     <style>
@@ -97,6 +98,10 @@
             color: #2563eb;
             text-decoration: none;
             font-weight: bold;
+        }
+
+        .resume-link:hover {
+            text-decoration: underline;
         }
 
         .actions {
@@ -203,15 +208,21 @@
                     <br>
 
                     {% if application.resume %}
+
                         <strong>Resume:</strong>
 
                         <a class="resume-link"
-                           href="{{ application.resume.url }}"
-                           target="_blank">
-                            View Resume
+                           href="{% url 'download_application_resume' application.id %}">
+                            Download Resume
                         </a>
 
                         <br>
+
+                    {% else %}
+
+                        <strong>Resume:</strong> Not uploaded
+                        <br>
+
                     {% endif %}
 
                     {% if application.cover_letter %}

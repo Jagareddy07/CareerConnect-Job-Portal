@@ -1,4 +1,6 @@
 
+import re
+
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib import messages
@@ -13,15 +15,48 @@ def register_candidate(request):
 
     if request.method == 'POST':
 
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password = request.POST.get('password')
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
 
         if not username or not email or not password:
             messages.error(request, 'Please fill in all fields.')
 
         elif User.objects.filter(username=username).exists():
             messages.error(request, 'Username already exists.')
+
+        elif User.objects.filter(email__iexact=email).exists():
+            messages.error(request, 'Email address already registered.')
+
+        elif len(password) < 8:
+            messages.error(
+                request,
+                'Password must contain at least 8 characters.'
+            )
+
+        elif not re.search(r'[A-Z]', password):
+            messages.error(
+                request,
+                'Password must contain at least one uppercase letter.'
+            )
+
+        elif not re.search(r'[a-z]', password):
+            messages.error(
+                request,
+                'Password must contain at least one lowercase letter.'
+            )
+
+        elif not re.search(r'[0-9]', password):
+            messages.error(
+                request,
+                'Password must contain at least one number.'
+            )
+
+        elif not re.search(r'[^A-Za-z0-9]', password):
+            messages.error(
+                request,
+                'Password must contain at least one special character.'
+            )
 
         else:
             User.objects.create_user(
@@ -81,7 +116,7 @@ def candidate_profile(request):
         if not email:
             messages.error(request, 'Email address is required.')
 
-        elif User.objects.filter(email=email).exclude(
+        elif User.objects.filter(email__iexact=email).exclude(
             id=request.user.id
         ).exists():
             messages.error(request, 'This email is already in use.')
