@@ -1,4 +1,3 @@
-
 # CareerConnect – Job Portal & Recruitment Management System
 
 CareerConnect is a web-based job portal developed using Python and Django. It connects candidates with recruiters through a platform where candidates can explore job opportunities, submit applications, upload resumes, and track application status.
@@ -16,11 +15,20 @@ CareerConnect is a web-based job portal developed using Python and Django. It co
 
 ### Recruiter Features
 - Recruiter registration and login.
-- Post new job opportunities.
+- Password validation during registration.
+- Post new job opportunities with required-field validation.
 - Edit and delete job postings.
 - View applications received.
 - Review candidate details.
 - Accept or reject job applications.
+- Manage company profile information.
+
+### Security Features
+- Protected resume downloads with access restrictions.
+- Password strength validation for candidate and recruiter registration.
+- Case-insensitive duplicate email checking during registration.
+- Required-field validation when posting and editing jobs.
+- Environment-based Django secret key configuration.
 
 ## Technologies Used
 
@@ -121,8 +129,10 @@ http://127.0.0.1:8000/
 
 - Separate candidate and recruiter authentication workflows.
 - Job posting and application management.
-- Resume upload functionality.
+- Company profile management.
+- Resume upload and protected download functionality.
 - Application status tracking.
+- Password strength and form validation.
 - Database-backed job and application records.
 
 ## Author

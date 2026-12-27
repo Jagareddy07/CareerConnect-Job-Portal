@@ -1,4 +1,5 @@
 
+import re
 from functools import wraps
 
 from django.shortcuts import render, redirect, get_object_or_404
@@ -38,13 +39,13 @@ def recruiter_register(request):
 
     if request.method == 'POST':
 
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        company_name = request.POST.get('company_name')
-        company_website = request.POST.get('company_website')
-        company_location = request.POST.get('company_location')
-        phone = request.POST.get('phone')
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        company_name = request.POST.get('company_name', '').strip()
+        company_website = request.POST.get('company_website', '').strip()
+        company_location = request.POST.get('company_location', '').strip()
+        phone = request.POST.get('phone', '').strip()
 
         if not all([
             username, email, password,
@@ -55,8 +56,38 @@ def recruiter_register(request):
         elif User.objects.filter(username=username).exists():
             messages.error(request, 'Username already exists.')
 
-        elif User.objects.filter(email=email).exists():
-            messages.error(request, 'Email already registered.')
+        elif User.objects.filter(email__iexact=email).exists():
+            messages.error(request, 'Email address already registered.')
+
+        elif len(password) < 8:
+            messages.error(
+                request,
+                'Password must contain at least 8 characters.'
+            )
+
+        elif not re.search(r'[A-Z]', password):
+            messages.error(
+                request,
+                'Password must contain at least one uppercase letter.'
+            )
+
+        elif not re.search(r'[a-z]', password):
+            messages.error(
+                request,
+                'Password must contain at least one lowercase letter.'
+            )
+
+        elif not re.search(r'[0-9]', password):
+            messages.error(
+                request,
+                'Password must contain at least one number.'
+            )
+
+        elif not re.search(r'[^A-Za-z0-9]', password):
+            messages.error(
+                request,
+                'Password must contain at least one special character.'
+            )
 
         else:
             user = User.objects.create_user(
@@ -138,12 +169,12 @@ def post_job(request):
 
     if request.method == 'POST':
 
-        title = request.POST.get('title')
-        location = request.POST.get('location')
-        description = request.POST.get('description')
-        requirements = request.POST.get('requirements')
-        salary = request.POST.get('salary')
-        job_type = request.POST.get('job_type')
+        title = request.POST.get('title', '').strip()
+        location = request.POST.get('location', '').strip()
+        description = request.POST.get('description', '').strip()
+        requirements = request.POST.get('requirements', '').strip()
+        salary = request.POST.get('salary', '').strip()
+        job_type = request.POST.get('job_type', '').strip()
 
         if not all([
             title, location, description,
@@ -215,18 +246,32 @@ def edit_job(request, job_id):
 
     if request.method == 'POST':
 
-        job.title = request.POST.get('title')
-        job.location = request.POST.get('location')
-        job.description = request.POST.get('description')
-        job.requirements = request.POST.get('requirements')
-        job.salary = request.POST.get('salary')
-        job.job_type = request.POST.get('job_type')
+        title = request.POST.get('title', '').strip()
+        location = request.POST.get('location', '').strip()
+        description = request.POST.get('description', '').strip()
+        requirements = request.POST.get('requirements', '').strip()
+        salary = request.POST.get('salary', '').strip()
+        job_type = request.POST.get('job_type', '').strip()
 
-        job.save()
+        if not all([
+            title, location, description,
+            requirements, job_type
+        ]):
+            messages.error(request, 'Please fill in all required fields.')
 
-        messages.success(request, 'Job updated successfully!')
+        else:
+            job.title = title
+            job.location = location
+            job.description = description
+            job.requirements = requirements
+            job.salary = salary
+            job.job_type = job_type
 
-        return redirect('manage_jobs')
+            job.save()
+
+            messages.success(request, 'Job updated successfully!')
+
+            return redirect('manage_jobs')
 
     return render(request, 'recruiters/edit_job.html', {
         'job': job
