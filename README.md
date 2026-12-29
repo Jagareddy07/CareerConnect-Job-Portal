@@ -1,43 +1,62 @@
-# CareerConnect – Job Portal & Recruitment Management System
+# CareerConnect – Job Portal
 
-CareerConnect is a web-based job portal developed using Python and Django. It connects candidates with recruiters through a platform where candidates can explore job opportunities, submit applications, upload resumes, and track application status.
+CareerConnect is a web-based job portal developed using Python and Django. It connects job seekers with recruiters through a platform where candidates can explore job opportunities and apply for jobs, while recruiters can publish and manage job listings and review applications.
 
 ## Features
 
-### Candidate Features
+### Candidate Module
 - Candidate registration and login.
-- Browse available job opportunities.
-- View job descriptions and requirements.
-- Apply for jobs with personal details and resume upload.
-- Submit cover letters.
-- Track application status.
-- View accepted and rejected applications.
+- Candidate dashboard.
+- Browse available job listings.
+- View job details.
+- Apply for jobs.
+- Upload resumes while applying.
+- View submitted applications and application statuses.
+- Manage candidate profile.
+- Password reset functionality.
 
-### Recruiter Features
+### Recruiter Module
 - Recruiter registration and login.
-- Password validation during registration.
-- Post new job opportunities with required-field validation.
-- Edit and delete job postings.
-- View applications received.
-- Review candidate details.
-- Accept or reject job applications.
-- Manage company profile information.
+- Recruiter dashboard.
+- Post new job opportunities.
+- Edit and delete job listings.
+- Manage posted jobs.
+- View candidate applications.
+- Update application statuses.
+- Manage company profile.
 
-### Security Features
-- Protected resume downloads with access restrictions.
-- Password strength validation for candidate and recruiter registration.
-- Case-insensitive duplicate email checking during registration.
-- Required-field validation when posting and editing jobs.
-- Environment-based Django secret key configuration.
+### Security and Validation
+- User authentication.
+- Role-based access for candidates and recruiters.
+- Password strength validation.
+- Duplicate email validation.
+- Required-field validation for job forms.
+- Protected resume downloads.
+- Environment-based secret key configuration.
 
 ## Technologies Used
 
 - **Backend:** Python, Django
 - **Frontend:** HTML, CSS
 - **Database:** SQLite
-- **Environment Configuration:** python-dotenv
-- **Development Tool:** Visual Studio Code
 - **Version Control:** Git and GitHub
+
+## Project Screenshots
+
+### 1. Home Page
+![CareerConnect Home Page](screenshots/home.png)
+
+### 2. Candidate Login
+![Candidate Login](screenshots/candidate-login.png)
+
+### 3. Candidate Dashboard
+![Candidate Dashboard](screenshots/candidate-dashboard.png)
+
+### 4. Available Job Listings
+![Available Job Listings](screenshots/job-listings.png)
+
+### 5. Recruiter – Manage Jobs
+![Recruiter Manage Jobs](screenshots/recruiter-manage-jobs.png)
 
 ## Project Structure
 
@@ -48,6 +67,7 @@ job-portal/
 ├── jobs/
 ├── config/
 ├── media/
+├── screenshots/
 ├── .env
 ├── .gitignore
 ├── manage.py
@@ -57,84 +77,79 @@ job-portal/
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Jagareddy07/CareerConnect-Job-Portal.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Folder
 
 ```bash
 cd CareerConnect-Job-Portal
 ```
 
-### 3. Create a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate the virtual environment (Windows)
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate
 ```
 
-### 5. Install project dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure environment variables
+### 6. Configure Environment Variables
 
-Create a `.env` file in the same directory as `manage.py`.
-
-Add your Django secret key:
+Create a `.env` file in the project root and configure the Django secret key:
 
 ```env
-SECRET_KEY=your-generated-django-secret-key
+SECRET_KEY=your_secret_key_here
 ```
 
-Generate a secret key using:
+Use your own secure secret key. Do not upload the `.env` file to GitHub.
 
-```bash
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-```
-
-Copy the generated key into your `.env` file.
-
-**Important:** Never upload your `.env` file or expose your secret key publicly.
-
-### 7. Apply database migrations
+### 7. Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 8. Start the development server
+### 8. Start the Development Server
 
 ```bash
 python manage.py runserver
 ```
 
-### 9. Open the application
+Open the application in your browser:
 
-Visit:
-
+```text
 http://127.0.0.1:8000/
+```
 
-## Project Highlights
+## Future Improvements
 
-- Separate candidate and recruiter authentication workflows.
-- Job posting and application management.
-- Company profile management.
-- Resume upload and protected download functionality.
-- Application status tracking.
-- Password strength and form validation.
-- Database-backed job and application records.
+- Email notifications for application updates.
+- Advanced job search and filtering.
+- Improved responsive design.
+- Recruiter and candidate analytics.
 
 ## Author
 
-Developed as a Python and Django web development project.
+**Jagareddy**
+
+GitHub: [Jagareddy07](https://github.com/Jagareddy07)
+
+## License
+
+This project is developed for educational and portfolio purposes.
