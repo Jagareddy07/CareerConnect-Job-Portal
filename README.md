@@ -5,6 +5,7 @@ CareerConnect is a web-based job portal developed using Python and Django. It co
 ## Features
 
 ### Candidate Module
+
 - Candidate registration and login.
 - Candidate dashboard.
 - Browse available job listings.
@@ -16,6 +17,7 @@ CareerConnect is a web-based job portal developed using Python and Django. It co
 - Password reset functionality.
 
 ### Recruiter Module
+
 - Recruiter registration and login.
 - Recruiter dashboard.
 - Post new job opportunities.
@@ -26,6 +28,7 @@ CareerConnect is a web-based job portal developed using Python and Django. It co
 - Manage company profile.
 
 ### Security and Validation
+
 - User authentication.
 - Role-based access for candidates and recruiters.
 - Password strength validation.
@@ -44,18 +47,23 @@ CareerConnect is a web-based job portal developed using Python and Django. It co
 ## Project Screenshots
 
 ### 1. Home Page
+
 ![CareerConnect Home Page](screenshots/home.png)
 
 ### 2. Candidate Login
+
 ![Candidate Login](screenshots/candidate-login.png)
 
 ### 3. Candidate Dashboard
+
 ![Candidate Dashboard](screenshots/candidate-dashboard.png)
 
 ### 4. Available Job Listings
+
 ![Available Job Listings](screenshots/job-listings.png)
 
 ### 5. Recruiter – Manage Jobs
+
 ![Recruiter Manage Jobs](screenshots/recruiter-manage-jobs.png)
 
 ## Project Structure
@@ -76,6 +84,8 @@ job-portal/
 ```
 
 ## Installation and Setup
+
+Follow these steps to run CareerConnect locally.
 
 ### 1. Clone the Repository
 
@@ -100,18 +110,18 @@ python -m venv .venv
 For Windows PowerShell:
 
 ```powershell
-.venv\Scripts\Activate
+.\.venv\Scripts\Activate.ps1
 ```
 
 ### 5. Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### 6. Configure Environment Variables
 
-Create a `.env` file in the project root and configure the Django secret key:
+Create a `.env` file in the project root directory and add your Django secret key:
 
 ```env
 SECRET_KEY=your_secret_key_here
@@ -125,7 +135,13 @@ Use your own secure secret key. Do not upload the `.env` file to GitHub.
 python manage.py migrate
 ```
 
-### 8. Start the Development Server
+### 8. Check the Project Configuration
+
+```bash
+python manage.py check
+```
+
+### 9. Start the Development Server
 
 ```bash
 python manage.py runserver
@@ -133,9 +149,7 @@ python manage.py runserver
 
 Open the application in your browser:
 
-```text
 http://127.0.0.1:8000/
-```
 
 ## Future Improvements
 
@@ -146,7 +160,7 @@ http://127.0.0.1:8000/
 
 ## Author
 
-**Jagareddy**
+**Jaga Reddy**
 
 GitHub: [Jagareddy07](https://github.com/Jagareddy07)
 
